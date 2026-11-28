@@ -725,13 +725,17 @@
 \newcommand{\MCvUmbruch}{
   \end{tabular}
   \end{spacing}\newpage
-  \begin{spacing}{1.2}\mcsetup\begin{tabular}{|C{0.6cm}|L{\dimexpr\mcw-0.4cm-30.89052pt\relax}|}\hline
+  \renewcommand{\mctype}{0}\mcsetup%
+  \setlength{\cellwidth}{\dimexpr\mcw-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}
+  \begin{spacing}{1.2}\noindent\hspace*{-\kastenueberstand}\begin{tabular}{|C{0.6cm}|L{\cellwidth}|}\hline
 }
 
 \newcommand{\MCvrfUmbruch}{
   \end{tabular}
   \end{spacing}\newpage
-  \begin{spacing}{1.2}\mcsetup\begin{tabular}{|C{1.1cm}|C{1.1cm}|L{\dimexpr\mcw-1.8cm-48.981425pt\relax}|}\hline richtig & falsch & \\\hline
+  \renewcommand{\mctype}{1}\mcsetup
+  \setlength{\cellwidth}{\dimexpr\mcw-2.2cm-6\tabcolsep-4\arrayrulewidth\relax}
+  \begin{spacing}{1.2}\noindent\hspace*{-\kastenueberstand}\begin{tabular}{|C{1.1cm}|C{1.1cm}|L{\cellwidth}|}\hline richtig & falsch & \\\hline
 }
 
 \newcommand{\MCvEnde}{
