@@ -290,7 +290,7 @@
 \newcommand{\festkasten}[3]{
   \ifdim\kastenueberstand>0pt\hspace*{-\kastenueberstand}\fi
   \fbox{\parbox[b][#1][t]{\linewidth-6.8pt+2\kastenueberstand}{
-    \opt{1,2}{#2}\opt{0}{#3\textcolor{white}{.}}
+    \opt{1,2}{\textcolor{solutioncolor}{#2}}\opt{0}{#3\textcolor{white}{.}}
   }}
   \punkteausgabe
 } %letzte geschweifte Klammer weglassen funktioniert meist, aber manchmal erzeugt es unverst\"andliche Fehlermeldungen
@@ -520,7 +520,7 @@
 }
 \newcommand{\umbruchkasten}[6]{%
   \marginpar{\vspace*{1mm}\ch{n>}}\vspace*{-1mm}\begin{tcolorbox}[colback=white, colframe=black, sharp corners, boxrule=0.4pt, breakable, top=0.5pt, left=0.5pt, right=0.5pt, bottom=0.5pt, use color stack] %ohne color stack ist erster Absatz nach Umbruch schwarz, unabhaengig von textcolor
-    \opt{1,2}{#2}\opt{0}{#3}\calculateLinesToFill{#1}{\opt{1,2}{#2}\opt{0}{#3}}\foreach \n in {1,...,\FPprint{\completelines}}{\textcolor{white}{\\\parbox[b][\baselineskip][]{\linewidth}{.}}}\vspace*{\FPprint\brokenlinesspace pt}\vspace*{\opt{0}{#4}\opt{1}{#5}\opt{2}{#6}} %erste drei Argumente wie \festkasten, Argumente vier bis sechs als manuelle Korrektur (zusaetzliche Laenge fuer die Kaesten der Versionen 0 bis 2); fuer Umbrechbarkeit keine vbox sondern mit weißem Punkt gefuellte Zeilen
+    \opt{1,2}{\textcolor{solutioncolor}{#2}}\opt{0}{#3}\calculateLinesToFill{#1}{\opt{1,2}{#2}\opt{0}{#3}}\foreach \n in {1,...,\FPprint{\completelines}}{\textcolor{white}{\\\parbox[b][\baselineskip][]{\linewidth}{.}}}\vspace*{\FPprint\brokenlinesspace pt}\vspace*{\opt{0}{#4}\opt{1}{#5}\opt{2}{#6}} %erste drei Argumente wie \festkasten, Argumente vier bis sechs als manuelle Korrektur (zusaetzliche Laenge fuer die Kaesten der Versionen 0 bis 2); fuer Umbrechbarkeit keine vbox sondern mit weißem Punkt gefuellte Zeilen
   \end{tcolorbox}
   \setcounter{multeilaufpunkt}{\xintPFloat{\themulteilaufpunkt/2}}
   \punkteausgabe
@@ -558,7 +558,7 @@
   \nobreak
 } %1: Aufgabentext, 2:Hinweis (leer lassen, wenn keiner)
 \makeatother
-\newcommand{\kommentar}[1]{\opt{2}{\textnormal{\textcolor{red}{#1}}}}
+\newcommand{\kommentar}[1]{\opt{2}{\opt{cds}{\textnormal{\textcolor{cdscolor}{#1}}}\opt{icho}{\textnormal{\textcolor{violet}{#1}}}}}
 \newcommand{\sol}[1]{\opt{1,2}{#1}} %solution
 
 %Punkte einer Teilaufgabe ausgeben, wenn kein Antwortkasten (in Querformat \MC integriert)
@@ -672,7 +672,7 @@
   \ifdim\unterrest>0pt\unterleerbox{\unterrest}\fi\par}
 \newcommand{\unterpunktewert}{0} % Punkte des aktuellen Unterteils (20-faches), wird aus den \punkte im Unterteil bestimmt
 \newcommand{\unterteila}[2]{\noindent\hangindent=\unterlabelbreite\hangafter=1\opt{2}{\rlap{\hspace*{\dimexpr\linewidth+7pt+3mm\relax}\textnormal{\textcolor{red}{\small\SI{\xintPFloat{\unterpunktewert/20}}{}\,P.}}}}\hbox to \unterlabelbreite{\textit{\roman{unteraufgabe}.}\hfil}\ignorespaces #1\par
-  \opt{1,2}{\medskip #2\par}}
+  \opt{1,2}{\medskip \textcolor{solutioncolor}{#2}\par}}
 
 % Aeusserer Rahmen ohne Hoehe: Abschluss (unterer Rand) bzw. Oeffnung (oberer Rand)
 \newcommand{\unterschluss}{\begin{tcolorbox}[unter schluss]\kern0pt\end{tcolorbox}}
@@ -725,8 +725,8 @@
   \begin{tikzpicture}
     \draw (0, 0) rectangle ++(0.25,0.25);
     \draw[color=white,opacity=0] (0,0.385) -- (0.25,0.385);
-    \draw[color=black, thick] (0.005,0.005) -- (0.245,0.245);
-    \draw[color=black, thick] (0.005,0.245) -- (0.245,0.005);
+    \draw[color=solutioncolor, ultra thick] (0.00,0.00) -- (0.25,0.25);
+    \draw[color=solutioncolor, ultra thick] (0.00,0.25) -- (0.25,0.00);
   \end{tikzpicture}}
 \newcommand{\quadratkorr}{\opt{0}{\quadrat}\opt{1,2}{\quadratkor}}
 
@@ -743,7 +743,7 @@
 
 \newlength{\mcw} % Breite der MC-/Sortiertabellen: Textbreite, in teilaufgabekasten wie die Antwortkaesten (inkl. Ueberstand)
 \newlength{\cellwidth} % Breite der Spalten in MC-/Sortiertabellen: Textbreite minus Breite der Tabelle (bestimmt durch Anzahl Spalten) minus Breite der ersten Spalten (pro MC berechnet)
-\newcommand{\mcsetup}{\setlength{\mcw}{\dimexpr\linewidth+2\kastenueberstand\relax}\ifdim\kastenueberstand>0pt\hspace*{-\kastenueberstand}\fi}
+\newcommand{\mcsetup}{\setlength{\mcw}{\dimexpr\linewidth+2\kastenueberstand\relax}}
 \newcommand{\MC}[6]{{
 \checklinestart
 \mcsetup
@@ -830,7 +830,7 @@
     \begin{spacing}{1.2}
     \begin{tabular}{|C{\cellwidth}|C{\cellwidth}|C{\cellwidth}|C{\cellwidth}|C{\cellwidth}|}\hline
     #1                              & #2                              & #3                              & #4                              & #5                              \\\hline
-    \opt{1,2}{\substring{#6}{1}{1}} & \opt{1,2}{\substring{#6}{2}{2}} & \opt{1,2}{\substring{#6}{3}{3}} & \opt{1,2}{\substring{#6}{4}{4}} & \opt{1,2}{\substring{#6}{5}{5}} \\\hline
+    \opt{1,2}{\textcolor{solutioncolor}{\substring{#6}{1}{1}}} & \opt{1,2}{\textcolor{solutioncolor}{\substring{#6}{2}{2}}} & \opt{1,2}{\textcolor{solutioncolor}{\substring{#6}{3}{3}}} & \opt{1,2}{\textcolor{solutioncolor}{\substring{#6}{4}{4}}} & \opt{1,2}{\textcolor{solutioncolor}{\substring{#6}{5}{5}}} \\\hline
     \end{tabular} 
     \end{spacing}
   }
@@ -1036,6 +1036,7 @@
 \definecolor{ScObrightblue}{RGB}{25,75,245}
 \definecolor{cdscolor}{RGB}{157, 45, 114}
 \definecolor{fchocolor}{RGB}{157, 66, 117}
+\definecolor{solutioncolor}{RGB}{0,0,255}
 
 %  Labelling in lists
 % ====================
