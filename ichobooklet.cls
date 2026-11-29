@@ -425,6 +425,59 @@
 
 \ExplSyntaxOff
 
+% Bewertungskästchen für 0, 0.5, 1, 1.5, ..., #1 Punkte.
+%
+% #1: maximal erreichbare Punktzahl; muss ein nichtnegatives
+%     Vielfaches von 0.5 sein.
+\newlength{\bewertungskaestchenabstand}        
+\setlength{\bewertungskaestchenabstand}{2pt}     % Abstand zwischen Kästchen
+\newcommand{\bewertungskaestchen}[1]{%
+  \begingroup
+    % Eingabe prüfen und Anzahl der Halbpunkt-Schritte bestimmen.
+    \ifdim#1pt<0pt\relax
+      \ClassError{ichobooklet}
+        {Ungueltige Punktzahl '#1'}
+        {Die Punktzahl muss nichtnegativ und ein Vielfaches von 0.5 sein.}%
+      \def\bewertungsmax{0}%
+    \else
+      \xintifInt{\xintFloatMul{#1}{2}}%
+        {%
+          \edef\bewertungsmax{%
+            \xintNum{\xintFloatMul{#1}{2}}%
+          }%
+        }%
+        {%
+          \ClassError{ichobooklet}
+            {Ungueltige Punktzahl '#1'}
+            {Die Punktzahl muss nichtnegativ und ein Vielfaches von 0.5 sein.}%
+          \def\bewertungsmax{0}%
+        }%
+    \fi
+
+    \vbox{%
+      % Do not let normal baseline spacing affect the rows.
+      \offinterlineskip
+
+      \foreach \bewertungsindex in {0,...,\bewertungsmax}{%
+        \hbox{%
+          \quadrat
+          \ifodd\bewertungsindex\relax
+          \else
+            \textbf{%
+              \ \number\numexpr\bewertungsindex/2\relax
+            }%
+          \fi
+        }%
+
+        % Add the gap only between boxes, not after the final box.
+        \ifnum\bewertungsindex<\bewertungsmax\relax
+          \kern\bewertungskaestchenabstand
+        \fi
+      }%
+    }%
+  \endgroup
+}
+
 % Kasten mit Umrandung und Kästchen anhand der Punktzahl
 % ACHTUNG Punkte für Inhalt des Kastens müssen einzeln gesetzt werden!
 % #1 Höhe
@@ -443,21 +496,7 @@
     \hfill%
     \begin{minipage}[t]{20pt}%
       \vspace*{\boxheight}
-      \pgfmathsetmacro{\testvar}{round(2 * #5)}%
-      {
-        \setlength{\baselineskip}{0.4\baselineskip}
-        \foreach \i in {1,...,\testvar}{%
-          \quadrat % Draw the square
-          \ifodd\i % Check if \i is odd
-              % Do something for odd \i
-          \else%
-              \pgfmathsetmacro{\i}{int(\i/2)}%
-              \textbf{\ \i} % Print the value for even \i
-          \fi%
-          \par % Go to the next line
-          \vspace{-5pt}%
-        }
-      }%
+      \bewertungskaestchen{#5}%
     \end{minipage}%
   }}
 }%
