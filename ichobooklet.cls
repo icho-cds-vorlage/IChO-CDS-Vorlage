@@ -661,6 +661,8 @@
   \begin{tikzpicture}
     \draw (0, 0) rectangle ++(0.25,0.25);
     \draw[color=white,opacity=0] (0,0.385) -- (0.25,0.385);
+    \draw[color=solutioncolor, ultra thick] (0.00,0.00) -- (0.25,0.25);
+    \draw[color=solutioncolor, ultra thick] (0.00,0.25) -- (0.25,0.00);
   \end{tikzpicture}}
 \newcommand{\quadratkorr}{\opt{0}{\quadrat}\opt{1,2}{\quadratkor}}
 
