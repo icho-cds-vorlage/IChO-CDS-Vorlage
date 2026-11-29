@@ -1563,15 +1563,31 @@
     \end{tikzpicture}
   \end{center}}
 
-\newcommand{\gaptext}[2]{%Ohne diesen Kommentar extra Leerzeiche
-  \settowidth{\textlength}{#1}%Legt Länge der Eingabe als \textlength fest
-  \setlength{\textlength}{3\textlength}%Mal 3, da Schüler mehr Platz braucht
-  \opt{1,2}{\underline{\textcolor{red}{#1}}}%Für Lösung
-  \ifthenelse{\equal{#2}{}}%
-  {\opt{0}{\underline{\hspace{\textlength}}}}%automatische Länge
-  {\opt{0}{\underline{\hspace{#2}}}}%Angegebene Länge
-}
+% Lückentextkasten
+\makeatletter
+\newlength{\icho@gaptextwidth}
 
+\newcommand{\gaptext}[2]{%
+  \begingroup
+    \ifstrempty{#2}{%
+      \settowidth{\icho@gaptextwidth}{#1}%
+      \addtolength{\icho@gaptextwidth}{2em}%
+    }{%
+      \setlength{\icho@gaptextwidth}{#2}%
+    }%
+    \opt{1,2}{%
+      \underline{%
+        \makebox[\icho@gaptextwidth][c]{%
+          \textcolor{red}{#1}%
+        }%
+      }%
+    }%
+    \opt{0}{%
+      \underline{\hspace{\icho@gaptextwidth}}%
+    }%
+  \endgroup
+}
+\makeatother
 
 %Befehle um Kastenausgabe in Schuelerversion zu unterlassen
 \newcommand{\kastenok}[3]{\opt{1,2}{\festkasten{#1}{#2}{#3}}\opt{0}{\ifthenelse{\equal{\kastenanzeigen}{0}}{}{\ifthenelse{\equal{\kastenanzeigen}{1}}{\festkasten{#1}{#2}{#3}}{}}}}

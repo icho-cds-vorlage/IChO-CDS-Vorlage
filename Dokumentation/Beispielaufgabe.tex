@@ -22,7 +22,7 @@ Dies ist ein Beispiel f\"ur einen Einleitungstext zu einer Aufgabe. Es gibt zude
 }{Nur dieser Text erscheint in der Sch\"ulerversion}
 \end{teilaufgabekasten}
 
-Die folgenden Abschnitte entha  lten einige Beispiel-Teilaufgaben. Die Aufgabenteile b) und c) dienen als Beispiele f\"ur Multiple-Choice-Aufgaben. 
+Die folgenden Abschnitte enthalten einige Beispiel-Teilaufgaben. Die Aufgabenteile b) und c) dienen als Beispiele f\"ur Multiple-Choice-Aufgaben. 
 \teilaufgabe{\operator{Kreuze an} welche Antwortm\"oglichkeiten hier richtig sind.}{Die Reihenfolge der richtigen Antworten wir in dem \textbackslash MC Command im 6.ten Argument mit einer Zeichenkette bspw.: oxoox, ausgedr\"uckt die f\"ur die richtigen Antworten je ein x notiert.}
 Vor dem MC command folgt mit \textbackslash punkte wieder die Punktzahl\punkte{2}\par
 \MC{A}{B}{C}{D}{E}{oxoox}
@@ -120,7 +120,7 @@ Hier wurde Punkteausgabe benutzt, da die Aufgabe keine Form benutzt, die die Pun
 \selfkasten{7cm}{
     \vspace{5pt}
     \setstretch{1.3}
-    In diesem L\"uckentext werden L\"ucken mittels \opt{0}{\_\_\_\_\_\_\_\_\_\_\_   }\sol{\underline{\textbackslash opt\{0\} und \textbackslash sol}}\opt{2}{\punkte{2}} dargestellt. Um die L\"ucken des Textes zu sehen, kannst du im main.tex \textbackslash solution auf \opt{0}{\_\_}\sol{\underline{0}}\opt{2}{\punkte{1}} setzen.
+    In diesem L\"uckentext werden L\"ucken mittels \gaptext{\textbackslash gaptext}{4cm} dargestellt. Um die L\"ucken des Textes zu sehen, kannst du im main.tex \textbackslash solution auf \underline{0} setzen.
     
     Hier wird noch die Punktzahl der Teilaufgabe halbiert. \punktehalbieren Zum Debuggen k\"onnen wir uns den Z\"ahler ansehen, der immer das 20-fache der Punktzahl speichert und hier nach der Halbierung korrekterweise \themulteilaufpunkt{} enth\"alt.
     
