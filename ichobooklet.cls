@@ -703,13 +703,15 @@
 
 
 \newlength{\mcw} % Breite der MC-/Sortiertabellen: Textbreite, in teilaufgabekasten wie die Antwortkaesten (inkl. Ueberstand)
+\newlength{\cellwidth} % Breite der Spalten in MC-/Sortiertabellen: Textbreite minus Breite der Tabelle (bestimmt durch Anzahl Spalten) minus Breite der ersten Spalten (pro MC berechnet)
 \newcommand{\mcsetup}{\setlength{\mcw}{\dimexpr\linewidth+2\kastenueberstand\relax}\ifdim\kastenueberstand>0pt\hspace*{-\kastenueberstand}\fi}
 \newcommand{\MC}[6]{{
 \checklinestart
 \mcsetup
 \setlength{\tabcolsep}{0.004\textwidth}
-\begin{spacing}{1.2}
-  \begin{tabular}{|C{0.192\mcw-0.478588pt}|C{0.192\mcw-0.478588pt}|C{0.192\mcw-0.478588pt}|C{0.192\mcw-0.478588pt}|C{0.192\mcw-0.478588pt}|}\hline
+\setlength{\cellwidth}{\dimexpr(\mcw-10\tabcolsep-6\arrayrulewidth)/5\relax}
+\begin{spacing}{1.2} 
+  \noindent\hspace*{-\kastenueberstand}\begin{tabular}{|C{\cellwidth}|C{\cellwidth}|C{\cellwidth}|C{\cellwidth}|C{\cellwidth}|}\hline
     #1                                                                                & #2                                                                                & #3                                                                                & #4                                                                                & #5                                                                                \\\hline
     \substring[q]{#6}{1}{1}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat} & \substring[q]{#6}{2}{2}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat} & \substring[q]{#6}{3}{3}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat} & \substring[q]{#6}{4}{4}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat} & \substring[q]{#6}{5}{5}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat} \\\hline
   \end{tabular}
@@ -718,8 +720,9 @@
 \newcommand{\MCrf}[6]{{
   \checklinestart
   \mcsetup\setlength{\tabcolsep}{0.004\mcw}%
+  \setlength{\cellwidth}{\dimexpr(\mcw-1.1cm-12\tabcolsep-7\arrayrulewidth)/5\relax}
   \begin{spacing}{1.2}
-  \begin{tabular}{|C{0.06\mcw+3pt}|C{0.192\mcw-7.6585pt}|C{0.192\mcw-7.6585pt}|C{0.192\mcw-7.6585pt}|C{0.192\mcw-7.6585pt}|C{0.192\mcw-7.6585pt}|}\hline
+  \noindent\hspace*{-\kastenueberstand}\begin{tabular}{|C{1.1cm}|C{\cellwidth}|C{\cellwidth}|C{\cellwidth}|C{\cellwidth}|C{\cellwidth}|}\hline
     & #1                                                                                & #2                                                                                & #3                                                                                & #4                                                                                & #5                                                                                \\\hline
     richtig & \substring[q]{#6}{1}{1}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat} & \substring[q]{#6}{2}{2}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat} & \substring[q]{#6}{3}{3}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat} & \substring[q]{#6}{4}{4}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat} & \substring[q]{#6}{5}{5}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat} \\\hline
     falsch  & \substring[q]{#6}{1}{1}\ifthenelse{\equal{\thestring}{x}}{\quadrat}{\quadratkorr} & \substring[q]{#6}{2}{2}\ifthenelse{\equal{\thestring}{x}}{\quadrat}{\quadratkorr} & \substring[q]{#6}{3}{3}\ifthenelse{\equal{\thestring}{x}}{\quadrat}{\quadratkorr} & \substring[q]{#6}{4}{4}\ifthenelse{\equal{\thestring}{x}}{\quadrat}{\quadratkorr} & \substring[q]{#6}{5}{5}\ifthenelse{\equal{\thestring}{x}}{\quadrat}{\quadratkorr} \\\hline
@@ -733,25 +736,31 @@
 \newcommand{\mctype}{0}
 
 \newcommand{\MCvAnfang}{
-  \renewcommand{\mctype}{0}\mcsetup
-  \begin{spacing}{1.2}\begin{tabular}{|C{0.6cm}|L{\dimexpr\mcw-0.4cm-30.89052pt\relax}|}\hline
+  \renewcommand{\mctype}{0}\mcsetup%
+  \setlength{\cellwidth}{\dimexpr\mcw-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}
+  \begin{spacing}{1.2}\noindent\hspace*{-\kastenueberstand}\begin{tabular}{|C{0.6cm}|L{\cellwidth}|}\hline
 }
 
 \newcommand{\MCvrfAnfang}{
   \renewcommand{\mctype}{1}\mcsetup
-  \begin{spacing}{1.2}\begin{tabular}{|C{1.1cm}|C{1.1cm}|L{\dimexpr\mcw-1.8cm-48.981425pt\relax}|}\hline richtig & falsch & \\\hline
+  \setlength{\cellwidth}{\dimexpr\mcw-2.2cm-6\tabcolsep-4\arrayrulewidth\relax}
+  \begin{spacing}{1.2}\noindent\hspace*{-\kastenueberstand}\begin{tabular}{|C{1.1cm}|C{1.1cm}|L{\cellwidth}|}\hline richtig & falsch & \\\hline
 }
 
 \newcommand{\MCvUmbruch}{
   \end{tabular}
   \end{spacing}\newpage
-  \begin{spacing}{1.2}\mcsetup\begin{tabular}{|C{0.6cm}|L{\dimexpr\mcw-0.4cm-30.89052pt\relax}|}\hline
+  \renewcommand{\mctype}{0}\mcsetup%
+  \setlength{\cellwidth}{\dimexpr\mcw-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}
+  \begin{spacing}{1.2}\noindent\hspace*{-\kastenueberstand}\begin{tabular}{|C{0.6cm}|L{\cellwidth}|}\hline
 }
 
 \newcommand{\MCvrfUmbruch}{
   \end{tabular}
   \end{spacing}\newpage
-  \begin{spacing}{1.2}\mcsetup\begin{tabular}{|C{1.1cm}|C{1.1cm}|L{\dimexpr\mcw-1.8cm-48.981425pt\relax}|}\hline richtig & falsch & \\\hline
+  \renewcommand{\mctype}{1}\mcsetup
+  \setlength{\cellwidth}{\dimexpr\mcw-2.2cm-6\tabcolsep-4\arrayrulewidth\relax}
+  \begin{spacing}{1.2}\noindent\hspace*{-\kastenueberstand}\begin{tabular}{|C{1.1cm}|C{1.1cm}|L{\cellwidth}|}\hline richtig & falsch & \\\hline
 }
 
 \newcommand{\MCvEnde}{
@@ -778,8 +787,9 @@
 %Multiple Sort mit Kästen ähnlich zu MC, aber keine Kreuze sondern Reihenfolge
 \newcommand{\MSort}[6]{{
     \mcsetup\setlength{\tabcolsep}{0.004\mcw}%
+    \setlength{\cellwidth}{\dimexpr(\mcw-10\tabcolsep-6\arrayrulewidth)/5\relax}
     \begin{spacing}{1.2}
-    \begin{tabular}{|C{0.191\mcw}|C{0.191\mcw}|C{0.191\mcw}|C{0.191\mcw}|C{0.191\mcw}|}\hline
+    \begin{tabular}{|C{\cellwidth}|C{\cellwidth}|C{\cellwidth}|C{\cellwidth}|C{\cellwidth}|}\hline
     #1                              & #2                              & #3                              & #4                              & #5                              \\\hline
     \opt{1,2}{\substring{#6}{1}{1}} & \opt{1,2}{\substring{#6}{2}{2}} & \opt{1,2}{\substring{#6}{3}{3}} & \opt{1,2}{\substring{#6}{4}{4}} & \opt{1,2}{\substring{#6}{5}{5}} \\\hline
     \end{tabular} 
@@ -792,18 +802,20 @@
 \newcommand{\MCdrei}[4]{
 \checklinestart
 
-{\setlength{\tabcolsep}{0.004\textwidth}
+\setlength{\tabcolsep}{0.004\textwidth}
+\mcsetup\setlength{\cellwidth}{\dimexpr(\mcw-6\tabcolsep-4\arrayrulewidth)/3\relax}
   \begin{spacing}{1.2}
-  \begin{tabular}{|C{0.320\textwidth+2.017pt}|C{0.320\textwidth+2.017pt}|C{0.320\textwidth+2.017pt}|}\hline
+  \begin{tabular}{|C{\cellwidth}|C{\cellwidth}|C{\cellwidth}|}\hline
     #1                                                                                & #2                                                                                & #3                                                                                 \\\hline
     \substring[q]{#4}{1}{1}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat} & \substring[q]{#4}{2}{2}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat} & \substring[q]{#4}{3}{3}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat} \\\hline
   \end{tabular}
-  \end{spacing}}\punkteausgabe}
+  \end{spacing}\punkteausgabe}
 
 \newcommand{\MCrfdrei}[4]{{
 \checklinestart
   \setlength{\tabcolsep}{0.004\textwidth}
-  \begin{spacing}{1.2}\begin{tabular}{|C{0.06\textwidth+3pt}|C{0.320\textwidth-9.95267pt}|C{0.320\textwidth-9.95267pt}|C{0.320\textwidth-9.95267pt}|}
+  \mcsetup\setlength{\cellwidth}{\dimexpr(\mcw-1.1cm-8\tabcolsep-5\arrayrulewidth)/3\relax}
+  \begin{spacing}{1.2}\begin{tabular}{|C{1.1cm}|C{\cellwidth}|C{\cellwidth}|C{\cellwidth}|}
   \hline
     & #1                                                                                & #2                                                                                & #3                                           \\\hline
     richtig & \substring[q]{#4}{1}{1}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat} & \substring[q]{#4}{2}{2}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat} & \substring[q]{#4}{3}{3}\ifthenelse{\equal{\thestring}{x}}{\quadratkorr}{\quadrat}  \\\hline
