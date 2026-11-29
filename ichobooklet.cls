@@ -3,87 +3,106 @@
 %% xmiao 20231202
 %%
 
-% versions
-% ==============
+% Class Initialisation
+% =====================
+\NeedsTeXFormat{LaTeX2e}[2020-10-01]
+\ProvidesClass{ichobooklet}[2023/12/02 xmiao]
+
+% Versions
+% =========
 \ifnum\ifdefined\klasse 0\else 1\fi\ifdefined\bundesland 0\else1\fi=0
   \usepackage[\solution,rd\round,ex\exam,c\code, \klasse, \bundesland, \wettbewerb, s\scannable]{optional}
 \else
   \usepackage[\solution,rd\round,ex\exam,c\code, \wettbewerb, s\scannable]{optional}
 \fi
 
-%  identifications
-% =====================
-\NeedsTeXFormat{LaTeX2e}[1995/12/01]           % use LaTeX2e
-\ProvidesClass{ichobooklet}[2023/12/02 xmiao]
 \opt{icho}{\LoadClass[fontsize=10pt,a4paper,toc=flat]{scrartcl}} % Class KOMA-article
 \opt{cds}{\LoadClass[fontsize=11pt,a4paper,toc=flat]{scrartcl}}
-% add option fleqn for
-% formulas with left indent
-\pdfminorversion=7 %um aktuelle PDFs ohne Fehler einbinden zu koennen
 
-%  used packages
+% Enforce PDFLaTeX
+% =================
+\RequirePackage{iftex}
+\ifPDFTeX
+  \pdfminorversion=7
+\else
+  \ClassError{ichobooklet}
+    {This class currently requires pdfLaTeX}
+    {Compile with pdfLaTeX, or add an engine-specific font setup.}
+\fi
+
+%  Package setup
 % ===============
    
-\usepackage[ngerman]{babel}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-%\usepackage{cmbright}         % use Computer Modern (SF) Font generally
-% (also for math mode)
+%  Set up German language and proper character support
+\RequirePackage[ngerman]{babel}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
 
-
+%  Font Setup
 \opt{cds}{
-  \usepackage{newtxtext,newtxmath}  % new font for CDS for same font in math an text
+  \RequirePackage{newtxtext,newtxmath}  % new font for CDS for same font in math an text
+}
+\opt{icho}{
+  \RequirePackage[sfdefault]{noto}       % auch ähnlich IPN-Schrift
 }
 
+%%% Outdated fonts, will be deleted in further version
 %\usepackage[sfdefault,book]{FiraSans}  %näher an IPN-Schrift, aber SI passt sich nicht an Mathe oder Text an
-\opt{icho}{\usepackage[sfdefault]{noto}} %auch ähnlich IPN-Schrift
-\usepackage{textcomp}
-\usepackage[shortcuts]{extdash}
-\usepackage{scrlayer-scrpage} % control of headers and footers
-\usepackage{totpages}         % allows to find total number of pages (package lastpage led to issues with tikzexternalize)
+%\usepackage{cmbright}         % use Computer Modern (SF) Font generally
+% (also for math mode)
+%%% Outdated font Ende
 
-\usepackage{savesym}
+\RequirePackage{textcomp}
+\RequirePackage[shortcuts]{extdash}
+\RequirePackage{scrlayer-scrpage} % control of headers and footers
+\RequirePackage{totpages}         % allows to find total number of pages (package lastpage led to issues with tikzexternalize)
+
+\RequirePackage{savesym}
 \savesymbol{Bbbk}
 \savesymbol{openbox}
-\usepackage{amssymb,amsmath,amsthm,amscd,autobreak}
+\RequirePackage{mathtools}        % mathtools also loads amsmath
+\RequirePackage{amssymb,amsthm,amscd,autobreak}
 \restoresymbol{AMS}{Bbbk}
 \restoresymbol{AMS}{openbox}
-\usepackage{esvect,bigints}
-\usepackage{mathtools}        % provides \Aboxed{} environment for boxed aligned formulas
-\usepackage{apacite}          % Bibtex citing in APA style
-\usepackage[labelsep=colon, figurename=Abb.]{caption}
-\usepackage{graphicx}
-\usepackage{placeins}
-\usepackage{here}
-\usepackage{picinpar,wrapfig}
-\usepackage{epstopdf}
-\usepackage{xcolor}
-\usepackage{wallpaper}
-\usepackage{needspace}
-\usepackage{environ} % Inhalt von Umgebungen sammeln (teilaufgabekasten)
+\RequirePackage{esvect,bigints}
+\RequirePackage{apacite}          % Bibtex citing in APA style
+\RequirePackage[labelsep=colon, figurename=Abb.]{caption}
+\RequirePackage{graphicx}
+\RequirePackage{placeins}
+\RequirePackage{here}
+\RequirePackage{picinpar,wrapfig}
+\RequirePackage{epstopdf}
+\RequirePackage{xcolor}
+%\usepackage{wallpaper}
+\RequirePackage{needspace}
+\RequirePackage{environ} % Inhalt von Umgebungen sammeln (teilaufgabekasten)
 
 % \usepackage{framed}
-\usepackage{mdframed}
-\usepackage{qrcode}
-\usepackage{array}
+\RequirePackage{mdframed}
+\RequirePackage{qrcode}
+\RequirePackage{array}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}} % vertikal und horizontal zentrierte Tabellenzellen mit fester Breite, z.B. C{3cm}
 \newcolumntype{L}[1]{>{\arraybackslash}m{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}m{#1}}
-\usepackage{longtable}
-\usepackage{multirow}
-\usepackage{booktabs}
-\usepackage{makecell}
-\usepackage{tabularx}                % for tables with fixed width
-\usepackage{colortbl}
-\usepackage{tabularray}              % more options with other table type; supports directly the functions of array, longtable, multirow, makecell, tabularx and colortbl
-\usepackage{enumerate}
-\usepackage[shortlabels]{enumitem}
-\usepackage{wasysym}                 % WASY2 fonts (glyphs, ...)
-\usepackage{ifthen}                  % ifthenelse used for markings
-\usepackage{xspace}                  % for blank space at end of macros
-\usepackage{icomma,siunitx}
+\RequirePackage{longtable}
+\RequirePackage{multirow}
+\RequirePackage{booktabs}
+\RequirePackage{makecell}
+\RequirePackage{tabularx}                % for tables with fixed width
+\RequirePackage{colortbl}
+\RequirePackage{tabularray}              % more options with other table type; supports directly the functions of array, longtable, multirow, makecell, tabularx and colortbl
+%\usepackage{enumerate}              % Deprecated, superseeded by enumitem
+\RequirePackage[shortlabels]{enumitem}
+\RequirePackage{wasysym}                 % WASY2 fonts (glyphs, ...)
+\RequirePackage{ifthen}                  % ifthenelse used for markings
+\RequirePackage{xspace}                  % for blank space at end of macros
+\RequirePackage{icomma,siunitx}
+
+
+% SI-Unit Setup 
+% =============
 \sisetup{
-  locale = DE,
+  % locale = DE,                     % German formatting is already enforced by rest of the commands
   output-decimal-marker = {,},
   group-separator = {},
   exponent-product = \cdot,
@@ -98,7 +117,10 @@
 \DeclareSIUnit\atomicmassunit{u}
 \DeclareSIUnit\debye{D}
 \DeclareSIUnit\ppm{ppm}
-\usepackage{tikz}
+
+% Tikz Setup
+% ===========
+\RequirePackage{tikz}
 \usetikzlibrary{babel}
 \usetikzlibrary{arrows.meta}
 \usetikzlibrary{positioning}
@@ -110,30 +132,32 @@
 %    \usetikzlibrary{decorations.shapes}
 %    \usetikzlibrary{decorations.markings}
 
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.5}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
 %    \usetikzlibrary{external} % Package für tikzexternalize
 %    \usetikzlibrary{pgfplots.external} % Dasselbe für pgfplots
 %      \tikzexternalize[prefix=tikz_pictures/]  % activate externalization with specific output folder
 % in case of problems with externalize only use definition of \tikzsetnextfilename below and uncomment three lines above
 \newcommand{\tikzsetnextfilename}[1]{} % to avoid difficulties with alternative use of tikzexternalize
 
-\usepackage[most]{tcolorbox} % formulas, breakable antwortkasten
-\usepackage[nomessages]{fp} % calculations umbruchkasten
-\usepackage{xintexpr} %point calculation
-\usepackage{calc} %length calculations
-\usepackage{pgffor} % Iteration fuer umbrechbaren Antwortkasten
-\usepackage{expl3} %OC Kasten
-\usepackage{xparse}
-\usepackage{stringstrings} % MC fix
+\RequirePackage[most]{tcolorbox} % formulas, breakable antwortkasten
+\RequirePackage[nomessages]{fp} % calculations umbruchkasten
+\RequirePackage{xintexpr} %point calculation
+\RequirePackage{calc} %length calculations
+%\usepackage{pgffor}                      % Already loaded by Tikz
+\RequirePackage{expl3} %OC Kasten
+\RequirePackage{xparse}
+\RequirePackage{stringstrings} % MC fix
 
-% Chemistry
-\usepackage{chemformula}
-\usepackage{chemmacros}
-\opt{icho}{\usepackage{chemgreek,upgreek}\selectchemgreekmapping{upgreek}} % gives error with new font -> \si{\mu}
-
-
-\usepackage{chemfig}
+% Chemistry Setup
+% ================
+\RequirePackage{chemformula}
+\RequirePackage{chemmacros}
+\opt{icho}{
+  \RequirePackage{chemgreek,upgreek}
+  \selectchemgreekmapping{upgreek}
+} % gives error with new font -> \si{\mu}
+\RequirePackage{chemfig}
 
 \newcommand{\actualscale}{1.0} % give here your wished scale
 \catcode`\_=11
@@ -159,9 +183,9 @@
   arrow offset = 2.0em,
   bond style = {smb, line width=0.21mm},
 }
-\usepackage{modiagram}
-\usepackage{endiagram}
-\usepackage{newfloat} %scheme Umgebung (die Alternative chemscheme f\"uhrt zu Problemen, wenn die Tabellenbeschriftung \"uber Tabellen soll, daher selbst gebaut)
+\RequirePackage{modiagram}
+\RequirePackage{endiagram}
+\RequirePackage{newfloat} %scheme Umgebung (die Alternative chemscheme f\"uhrt zu Problemen, wenn die Tabellenbeschriftung \"uber Tabellen soll, daher selbst gebaut)
 \DeclareFloatingEnvironment[
   fileext=los,
   listname={Schemenverzeichnis}, % Titel der Liste
@@ -181,16 +205,17 @@
 }
 \makeatother
 
-\usepackage[hidelinks]{hyperref}
-\usepackage{cleveref}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{cleveref}
 
-% miscellaneous
-\usepackage{blindtext}
-\usepackage[normalem]{ulem}
-\usepackage[final]{pdfpages}
-\usepackage{etoolbox}
-\usepackage{subfiles}
-\usepackage{todonotes}
+% Miscellaneous SetUp
+% ====================
+%\usepackage{blindtext}
+\RequirePackage[normalem]{ulem}
+\RequirePackage[final]{pdfpages}
+\RequirePackage{etoolbox}
+\RequirePackage{subfiles}
+\RequirePackage{todonotes}
 
 %  global variables
 % =========================================
@@ -219,7 +244,7 @@
 \newcommand{\taskweight}{yy}
 \newcommand{\ocscale}{0.9}
 \newcommand{\vergleichshilfe}{Platzhalter}
-\newcommand{\zusatzargument}{0}
+%\newcommand{\zusatzargument}{0}
 \graphicspath{{./Abbildungen/}}
 \newlength{\contentheight} % fuer umbrechbaren Antwortkasten
 \newlength{\targetheight}  % fuer umbrechbaren Antwortkasten
@@ -227,9 +252,9 @@
 
 %  "simple" commands for task writing
 % =========================================
-\opt{1,2}{\usepackage[highlight=true]{soup} % For Crossword Puzzles % Musterlösung
+\opt{1,2}{\RequirePackage[highlight=true]{soup} % For Crossword Puzzles % Musterlösung
 }
-\opt{0}{\usepackage{soup}}
+\opt{0}{\RequirePackage{soup}}
 
 \newcommand{\getheightoftext}[1]{\settoheight\boxheight{\vbox{#1}}}
 
@@ -288,8 +313,8 @@
 \newlength{\linebreaki}
 \newlength{\vspacei}
 \setlength{\arrowheighti}{34pt}%
-\usepackage{framed}
-\usepackage{lipsum}
+\RequirePackage{framed}
+\RequirePackage{lipsum}
 \newlength{\remainingpage}
 \newsavebox{\measureboxi}
 \newsavebox{\measureboxii}
@@ -475,7 +500,7 @@
   \xintifInt{\xintFloatMul{#1}{20}}{\addtocounter{multeilaufpunkt}{\xintNum{\xintFloatMul{#1}{20}}}}{\todo{Zu kleiner Punktbruch-teil}}%
 } % Im Text Leerzeichen davor nicht n\"otig, danach aber schon (falls nicht ein Satzzeichen kommt); nur Zahl eintragen, mit Punkt als Dezimaltrennzeichen
 \newcommand{\punktehalbieren}{\addtocounter{multeilaufpunkt}{\xintNum{\xintFloatMul{\themulteilaufpunkt}{-0.5}}}}
-\usepackage{alphalph}
+\RequirePackage{alphalph}
 \makeatletter % nach Teilaufgabe z) mit aa) weiter
 \newcommand{\alphalphfmt}[1]{\@alphalphfmt{#1}}  % Define the \alphalph wrapper for enumitem 
 \newcommand{\@alphalphfmt}[1]{\alphalph{\value{#1}}}   % Internal representation 
@@ -814,7 +839,7 @@
 \let\latex@@thesection\thesection
 \newcommand{\padwithzero}{0}
 \renewcommand{\thesection}{Aufgabe \round\,--\,\ifnum\c@section<10\relax\padwithzero\fi\latex@@thesection}
-\newcount\dummycntr
+%\newcount\dummycntr
 \makeatother
 
 %count floats within section
@@ -854,7 +879,7 @@
 
 %  Laengenformatierungen / Header / Footer
 % =========================================
-\usepackage{setspace}
+\RequirePackage{setspace}
 % \setlength{\linespread}{1.2}   % Seperation betweeen lines
 \setlength{\parindent}{0pt}   % Absaetze nicht einruecken
 \setlength{\parskip}{1.5ex plus0.5ex minus0.5ex}   % Absatzabstand
@@ -953,7 +978,7 @@
 
 %Cooperate Design IChO
 \opt{icho}{
-\usepackage{background}
+\RequirePackage{background}
 \backgroundsetup{angle = 0, opacity = \opt{s0}{1.0}\opt{s1}{0}, scale = 1,
    contents = {\includegraphics[width = \paperwidth]{IChO_Grafik_Kopf_Fuss_kurz.pdf}}}
 }
@@ -1024,13 +1049,13 @@
 }
 
 \newcounter{version} % Zur Versionsnachverfolgung
-\newcounter{hca}     % hilfscounter fuer Verweise auf andere label
-% setzen mit \setcounter{hca}{X} % obsolete
-\newcounter{hcb}     % hilfscounter fuer Verweise auf andere label
-\newcounter{hcc}     % hilfscounter fuer Verweise auf andere label
-\newcommand{\hclabela}{\alph{hca})}
-\newcommand{\hclabelb}{\alph{hcb})}
-\newcommand{\hclabelc}{\alph{hcc})}
+% \newcounter{hca}     % hilfscounter fuer Verweise auf andere label
+% % setzen mit \setcounter{hca}{X} % obsolete
+% \newcounter{hcb}     % hilfscounter fuer Verweise auf andere label
+% \newcounter{hcc}     % hilfscounter fuer Verweise auf andere label
+% \newcommand{\hclabela}{\alph{hca})}
+% \newcommand{\hclabelb}{\alph{hcb})}
+% \newcommand{\hclabelc}{\alph{hcc})}
 
 %Boxen fuer Formelsammlung
 \newcommand{\formulaboxframecolor}{black}
@@ -1055,9 +1080,9 @@
 % mdframed (no rounded corners without losing pictures) ***used here***
 % tcolorbox (problem with color changes within box)
 
-\mdfsetup{linecolor=iphodark, linewidth=1pt, backgroundcolor=lgray, skipbelow=0pt}
-\newmdenv[]{exmplbox}
-\newmdenv[linecolor=black!80,backgroundcolor=white]{studsolbox} % ,frametitle=Lösung
+% \mdfsetup{linecolor=iphodark, linewidth=1pt, backgroundcolor=lgray, skipbelow=0pt}
+% \newmdenv[]{exmplbox}
+% \newmdenv[linecolor=black!80,backgroundcolor=white]{studsolbox} % ,frametitle=Lösung
 
 % OC Boxen
 %================================
@@ -1529,7 +1554,7 @@
   % to put pictures aside text in list
   \begin{minipage}[t]{#1}#3\end{minipage}}
 
-\newcommand{\leadingzero}[1]{\ifnum #1<10 0\the#1\else\the#1\fi}
+\newcommand{\leadingzero}[1]{\ifnum #1<10 0\number#1\else\number#1\fi}
 \newcommand{\todayshort}{\leadingzero{\day}.\leadingzero{\month}.\the\year}
 \newcommand{\hide}[1]{}
 
@@ -1551,15 +1576,31 @@
     \end{tikzpicture}
   \end{center}}
 
-\newcommand{\gaptext}[2]{%Ohne diesen Kommentar extra Leerzeiche
-  \settowidth{\textlength}{#1}%Legt Länge der Eingabe als \textlength fest
-  \setlength{\textlength}{3\textlength}%Mal 3, da Schüler mehr Platz braucht
-  \opt{1,2}{\underline{\textcolor{red}{#1}}}%Für Lösung
-  \ifthenelse{\equal{#2}{}}%
-  {\opt{0}{\underline{\hspace{\textlength}}}}%automatische Länge
-  {\opt{0}{\underline{\hspace{#2}}}}%Angegebene Länge
-}
+% Lückentextkasten
+\makeatletter
+\newlength{\icho@gaptextwidth}
 
+\newcommand{\gaptext}[2]{%
+  \begingroup
+    \ifstrempty{#2}{%
+      \settowidth{\icho@gaptextwidth}{#1}%
+      \addtolength{\icho@gaptextwidth}{2em}%
+    }{%
+      \setlength{\icho@gaptextwidth}{#2}%
+    }%
+    \opt{1,2}{%
+      \underline{%
+        \makebox[\icho@gaptextwidth][c]{%
+          \textcolor{red}{#1}%
+        }%
+      }%
+    }%
+    \opt{0}{%
+      \underline{\hspace{\icho@gaptextwidth}}%
+    }%
+  \endgroup
+}
+\makeatother
 
 %Befehle um Kastenausgabe in Schuelerversion zu unterlassen
 \newcommand{\kastenok}[3]{\opt{1,2}{\festkasten{#1}{#2}{#3}}\opt{0}{\ifthenelse{\equal{\kastenanzeigen}{0}}{}{\ifthenelse{\equal{\kastenanzeigen}{1}}{\festkasten{#1}{#2}{#3}}{}}}}
@@ -1569,13 +1610,6 @@
 \NewDocumentCommand{\kastenarrayok}{ O{} m O{0cm} O{t} m m }{\opt{0}{\ifthenelse{\equal{\kastenanzeigen}{0}}{}{\ifthenelse{\equal{\kastenanzeigen}{1}}{\kastenarray[#1]{#2}[#3][#4]{#5}{#6}}\opt{1,2}{\kastenarray[#1]{#2}[#3][#4]{#5}{#6}}{}}}}
 \NewDocumentCommand{\kastenarraycustomok}{ O{} m O{0cm} O{t} m }{\opt{0}{\ifthenelse{\equal{\kastenanzeigen}{0}}{}{\ifthenelse{\equal{\kastenanzeigen}{1}}{\kastenarraycustom[#1]{#2}[#3][#4]{#5}}\opt{1,2}{\kastenarraycustom[#1]{#2}[#3][#4]{#5}}{}}}}
 
-
-%   \newcommand{\ipho}[2]{\href{http://ipho.org/problems-and-solutions.html}{Internationale PhysikOlympiade} #1, Aufgabe #2}
-%   \newcommand{\apho}[2]{\href{http://apho.phy.ntnu.edu.tw/papho2010.html}{APhO} #1, Aufgabe #2}
-% %  \DeclareDocumentCommand{\iphode}{m m g}{%
-% %        Auswahlwettbewerb zur IPhO #1, #2.~Runde\IfNoValueF {#3} {, Aufgabe #3}}
-%   \DeclareDocumentCommand{\iphode}{m m g}{%
-%         Auswahlwettbewerb zur IPhO #1, #2.~Runde\IfNoValueF {#3} {}}
 
 %% ***************************
 %% **** ENDE Klassendatei ****
